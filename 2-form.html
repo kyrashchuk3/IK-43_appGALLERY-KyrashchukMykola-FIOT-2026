@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Форма зворотного зв'язку — ЛР №7 — Киращук М.П., ІК-43</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="index.html">Landscape<span>Gallery</span></a>
+    <nav class="nav">
+      <a href="index.html">Галерея</a>
+      <a href="2-form.html" class="active">Форма зворотного зв'язку</a>
+    </nav>
+  </header>
+
+  <main class="container form-page">
+    <h1 class="title">Зворотний зв'язок</h1>
+    <p class="subtitle">Введене зберігається в localStorage — оновіть сторінку, дані не зникнуть</p>
+
+    <form class="feedback-form" autocomplete="off">
+      <label>
+        Email
+        <input type="email" name="email" autofocus />
+      </label>
+      <label>
+        Message
+        <textarea name="message" rows="8"></textarea>
+      </label>
+      <button type="submit">Submit</button>
+    </form>
+  </main>
+
+  <footer class="footer">© 2026 Киращук Микола Петрович · ІК-43 · КПІ ім. Ігоря Сікорського, ФІОТ</footer>
+
+  <script src="js/2-form.js"></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+/* =========================================================
+   Landscape Gallery — стилі (ЛР №7)
+   ========================================================= */
+:root {
+  --ink: #2e2f42;
+  --muted: #6c6d7f;
+  --accent: #4e75ff;
+  --accent-dark: #6c8cff;
+  --line: #808080;
+  --bg: #f6f7fb;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.5;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+/* ---------- шапка ---------- */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem clamp(1rem, 5vw, 4rem);
+  background: #fff;
+  box-shadow: 0 1px 6px rgba(46, 47, 66, .08);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.logo { font-weight: 800; font-size: 1.3rem; color: var(--ink); text-decoration: none; }
+.logo span { color: var(--accent); }
+.nav { display: flex; gap: .4rem; flex-wrap: wrap; }
+.nav a {
+  padding: .5rem 1rem;
+  border-radius: 999px;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .2s, color .2s;
+}
+.nav a:hover { background: #e8edff; }
+.nav a.active { background: var(--accent); color: #fff; }
+
+/* ---------- контейнер ---------- */
+.container { flex: 1; width: min(100% - 2rem, 1128px); margin: 0 auto; padding: 2.5rem 0 3rem; }
+.title { margin: 0; font-size: clamp(1.6rem, 1rem + 2vw, 2.25rem); text-align: center; }
+.subtitle { margin: .4rem 0 2rem; text-align: center; color: var(--muted); }
+
+/* ---------- галерея ---------- */
+.gallery {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.gallery-item {
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .12), 0 4px 10px rgba(46, 47, 66, .08);
+  transition: transform 250ms cubic-bezier(.4, 0, .2, 1), box-shadow 250ms cubic-bezier(.4, 0, .2, 1);
+}
+.gallery-item:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(46, 47, 66, .2); }
+
+.gallery-link { display: block; }
+.gallery-image {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  cursor: zoom-in;
+  transition: transform 250ms cubic-bezier(.4, 0, .2, 1);
+}
+.gallery-item:hover .gallery-image { transform: scale(1.04); }
+
+/* вміст модального вікна basicLightbox */
+.lightbox { margin: 0; text-align: center; }
+.lightbox img { width: min(90vw, 1112px); height: auto; max-height: 80vh; object-fit: contain; border-radius: 8px; }
+.lightbox figcaption { margin-top: .75rem; color: #fff; font-size: 1.1rem; font-weight: 600; }
+
+/* ---------- форма зворотного зв'язку ---------- */
+.form-page { display: flex; flex-direction: column; align-items: center; }
+.feedback-form {
+  width: min(100%, 408px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 6px rgba(46, 47, 66, .08), 0 2px 1px rgba(46, 47, 66, .16), 0 1px 1px rgba(0, 0, 0, .12);
+}
+.feedback-form label { display: flex; flex-direction: column; gap: 8px; font-size: 16px; letter-spacing: .04em; }
+.feedback-form input,
+.feedback-form textarea {
+  font: inherit;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  outline: none;
+  transition: border-color 250ms;
+}
+.feedback-form input { height: 40px; }
+.feedback-form textarea { resize: none; }
+.feedback-form input:hover,
+.feedback-form textarea:hover { border-color: #000; }
+.feedback-form input:focus,
+.feedback-form textarea:focus { border-color: var(--accent); }
+.feedback-form button {
+  align-self: flex-start;
+  margin-top: 8px;
+  min-width: 95px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: background 250ms;
+}
+.feedback-form button:hover { background: var(--accent-dark); }
+
+.footer { padding: 1.25rem; text-align: center; color: var(--muted); font-size: .85rem; }
+
+/* ---------- адаптивність ---------- */
+@media (max-width: 900px) { .gallery { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
+@media (max-width: 520px) {
+  .gallery { grid-template-columns: 1fr; }
+  .header { justify-content: center; }
+}
